@@ -1,5 +1,8 @@
 # withr (development version)
 
+* New `with_palette()` and `local_palette()` temporarily change the graphics
+  colour palette (#288).
+
 # withr 3.0.3
 
 * Fixes for CRAN checks.

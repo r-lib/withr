@@ -60,6 +60,7 @@ Collate:
     'makevars.R'
     'namespace.R'
     'options.R'
+    'palette.R'
     'par.R'
     'path.R'
     'rng.R'
