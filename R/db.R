@@ -8,7 +8,7 @@
 #' @param con For `with_db_connection()` a named list with the connection(s) to
 #' create. For `local_db_connection()` the code to create a single connection,
 #' which is then returned.
-#' @param .local_envir `[environment]`\cr The environment to use for scoping.
+#' @inheritParams with_collate
 #' @examples
 #' db <- tempfile()
 #' with_db_connection(

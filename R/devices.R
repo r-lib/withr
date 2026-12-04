@@ -7,7 +7,7 @@
 #' @template with
 #' @param new \code{[named character]}\cr New graphics device
 #' @param ... Additional arguments passed to the graphics device.
-#' @param .local_envir `[environment]`\cr The environment to use for scoping.
+#' @inheritParams with_collate
 #' @details
 #' * `with_bmp()` and `local_bmp()` wrap around [grDevices::bmp()].
 #' * `with_cairo_pdf()` and `local_cairo_pdf()` wrap around [grDevices::cairo_pdf()].

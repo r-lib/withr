@@ -50,7 +50,10 @@ local_tempdir(
 
 \item{envir}{\verb{[environment]}\cr Deprecated in favor of \code{.local_envir}.}
 
-\item{.local_envir}{\verb{[environment]}\cr The environment to use for scoping.}
+\item{.local_envir}{\verb{[environment]}\cr Defaults to the calling frame
+(\code{\link[=parent.frame]{parent.frame()}}). For \code{local_tempfile()} and \code{local_tempdir()}, cleanup
+runs when this frame exits. For \code{with_tempfile()}, this is the parent of
+the environment in which \code{code} runs. Cleanup runs when \code{with_tempfile()} exits.}
 
 \item{pattern}{a non-empty character vector giving the initial part
     of the name.}

@@ -10,8 +10,8 @@ global_defer(expr, priority = c("first", "last"))
 \item{expr}{\verb{[expression]}\cr An expression to be evaluated.}
 
 \item{priority}{\verb{[character(1)]}\cr Specify whether this handler should
-be executed \code{"first"} or \code{"last"}, relative to any other
-registered handlers on this environment.}
+be executed \code{"first"} or \code{"last"}, relative to other handlers
+registered for the same scope.}
 }
 \description{
 This function is mostly internal. It is exported to be called in

@@ -18,13 +18,13 @@ deferred_clear(envir = parent.frame())
 \arguments{
 \item{expr}{\verb{[expression]}\cr An expression to be evaluated.}
 
-\item{envir}{\verb{[environment]}\cr Attach exit handlers to this environment.
-Typically, this should be either the current environment or
-a parent frame (accessed through \code{\link[=parent.frame]{parent.frame()}}).}
+\item{envir}{\verb{[environment]}\cr The frame whose exit handlers to register,
+run, or clear. Defaults to the calling frame (\code{\link[=parent.frame]{parent.frame()}}). You can
+select another active frame or pass \code{\link[=globalenv]{globalenv()}} for top-level handlers.}
 
 \item{priority}{\verb{[character(1)]}\cr Specify whether this handler should
-be executed \code{"first"} or \code{"last"}, relative to any other
-registered handlers on this environment.}
+be executed \code{"first"} or \code{"last"}, relative to other handlers
+registered for the same scope.}
 }
 \description{
 Similar to \code{\link[=on.exit]{on.exit()}}, but allows one to attach
@@ -33,17 +33,13 @@ on the stack. This provides a nice mechanism for scoping side
 effects for the duration of a function's execution.
 }
 \details{
-\code{defer()} works by attaching handlers to the requested environment (as an
-attribute called \code{"handlers"}), and registering an exit handler that
-executes the registered handler when the function associated with the
-requested environment finishes execution.
+For a function frame, \code{defer()} uses \code{\link[=on.exit]{on.exit()}} to schedule the expression
+to run when that frame exits.
 
 Deferred events can be set on the global environment, primarily to facilitate
 the interactive development of code that is intended to be executed inside a
-function or test. A message alerts the user to the fact that an explicit
-\code{deferred_run()} is the only way to trigger these deferred events. Use
-\code{deferred_clear()} to clear them without evaluation. The global environment
-scenario is the main motivation for these functions.
+function or test. Call \code{\link[=deferred_run]{deferred_run()}} to run these expressions on demand.
+Call \code{\link[=deferred_clear]{deferred_clear()}} to clear them without evaluation.
 }
 \section{Running handlers within \code{source()}}{
 

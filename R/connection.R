@@ -6,7 +6,7 @@
 #' @param con For `with_connection()` a named list with the connection(s) to
 #' create. For `local_connection()` the code to create a single connection,
 #' which is then returned.
-#' @param .local_envir `[environment]`\cr The environment to use for scoping.
+#' @inheritParams with_collate
 #' @examples
 #' with_connection(list(con = file("foo", "w")), {
 #'   writeLines(c("foo", "bar"), con)

@@ -4,7 +4,7 @@
 #' @template with
 #' @param file,.file `[named list]`\cr Files to create.
 #' @param ... Additional (possibly named) arguments of files to create.
-#' @param .local_envir `[environment]`\cr The environment to use for scoping.
+#' @inheritParams with_collate
 #' @examples
 #' with_file("file1", {
 #'   writeLines("foo", "file1")

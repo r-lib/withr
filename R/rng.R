@@ -36,7 +36,7 @@ with_rng_version <- function(version, code) {
 }
 
 #' @rdname with_rng_version
-#' @param .local_envir The environment to apply the change to.
+#' @inheritParams with_collate
 #' @export
 #' @examples
 #' fun1 <- function() {

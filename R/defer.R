@@ -10,12 +10,12 @@ NULL
 #' effects for the duration of a function's execution.
 #'
 #' @param expr `[expression]`\cr An expression to be evaluated.
-#' @param envir `[environment]`\cr Attach exit handlers to this environment.
-#'   Typically, this should be either the current environment or
-#'   a parent frame (accessed through [parent.frame()]).
+#' @param envir `[environment]`\cr The frame whose exit handlers to register,
+#'   run, or clear. Defaults to the calling frame ([parent.frame()]). You can
+#'   select another active frame or pass [globalenv()] for top-level handlers.
 #' @param priority `[character(1)]`\cr Specify whether this handler should
-#' be executed `"first"` or `"last"`, relative to any other
-#' registered handlers on this environment.
+#' be executed `"first"` or `"last"`, relative to other handlers
+#' registered for the same scope.
 #'
 #' @section Running handlers within `source()`:
 #' withr handlers run within `source()` are run when `source()` exits
@@ -27,17 +27,13 @@ NULL
 #' penalty of detecting `source()` in the normal usage of `defer()`.
 #'
 #' @details
-#' `defer()` works by attaching handlers to the requested environment (as an
-#' attribute called `"handlers"`), and registering an exit handler that
-#' executes the registered handler when the function associated with the
-#' requested environment finishes execution.
+#' For a function frame, `defer()` uses [on.exit()] to schedule the expression
+#' to run when that frame exits.
 #'
 #' Deferred events can be set on the global environment, primarily to facilitate
 #' the interactive development of code that is intended to be executed inside a
-#' function or test. A message alerts the user to the fact that an explicit
-#' `deferred_run()` is the only way to trigger these deferred events. Use
-#' `deferred_clear()` to clear them without evaluation. The global environment
-#' scenario is the main motivation for these functions.
+#' function or test. Call [deferred_run()] to run these expressions on demand.
+#' Call [deferred_clear()] to clear them without evaluation.
 #'
 #' @family local-related functions
 #' @export

@@ -25,7 +25,7 @@ with_timezone <- function(tz, code) {
 }
 
 #' @rdname with_timezone
-#' @param .local_envir The environment to apply the change to.
+#' @inheritParams with_collate
 #' @export
 #' @examples
 #' fun1 <- function() {
