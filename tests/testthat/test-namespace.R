@@ -12,6 +12,31 @@ test_that("with_package works", {
   expect_false("package:tools" %in% search())
 })
 
+test_that("with_package restores newly attached dependency packages", {
+  skip_if_not_installed("mgcv")
+  skip_if_not_installed("nlme")
+  packages <- c("mgcv", "nlme")
+  skip_if(any(packages %in% .packages()))
+  before <- .packages()
+  on.exit({
+    for (package in packages[packages %in% .packages()]) {
+      detach(paste0("package:", package), character.only = TRUE)
+    }
+  })
+
+  with_package("mgcv", expect_true(all(packages %in% .packages())))
+  expect_identical(.packages(), before)
+
+  expect_error(with_package("mgcv", stop("inside the scope")), "inside the scope")
+  expect_identical(.packages(), before)
+
+  with_package("nlme", {
+    with_package("mgcv", expect_true(all(packages %in% .packages())))
+    expect_true("nlme" %in% .packages())
+  })
+  expect_identical(.packages(), before)
+})
+
 test_that("local_package works", {
 
   # tools package not attached to the search path

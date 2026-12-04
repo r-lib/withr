@@ -101,10 +101,12 @@ argument.
 }
 \description{
 \code{with_package()} attaches a package to the search path, executes the code, then
-removes the package from the search path. The package namespace is \emph{not}
-unloaded however. \code{with_namespace()} does the same thing, but attaches the
-package namespace to the search path, so all objects (even unexported ones) are also
-available on the search path.
+removes the package and any dependencies attached by the call from the search
+path. Package namespaces stay loaded.
+}
+\details{
+\code{with_namespace()} temporarily attaches the package namespace to the search
+path. This makes exported and unexported objects available to \code{code}.
 }
 \examples{
 \dontrun{
