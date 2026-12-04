@@ -88,7 +88,9 @@ local_environment(
 \item{verbose}{a logical.  If \code{TRUE}, additional diagnostics are
     printed.}
 
-\item{.local_envir}{\verb{[environment]}\cr The environment to use for scoping.}
+\item{.local_envir}{\verb{[environment]}\cr The frame to which cleanup is attached.
+Defaults to the calling frame (\code{\link[=parent.frame]{parent.frame()}}). See \code{\link[=defer]{defer()}} for how
+cleanup runs at the top level.}
 
 \item{env}{\code{[environment()]}\cr Environment to attach.}
 

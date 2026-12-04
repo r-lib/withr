@@ -6,6 +6,10 @@
 #' @template with
 #' @param new `[character vector]`\cr (Deprecated for `local_tempfile()`) Names of temporary file handles to create.
 #' @param envir `[environment]`\cr Deprecated in favor of `.local_envir`.
+#' @param .local_envir `[environment]`\cr Defaults to the calling frame
+#'   ([parent.frame()]). For `local_tempfile()` and `local_tempdir()`, cleanup
+#'   runs when this frame exits. For `with_tempfile()`, this is the parent of
+#'   the environment in which `code` runs. Cleanup runs when `with_tempfile()` exits.
 #' @param clean `[logical(1)]`\cr A logical indicating if the temporary
 #'   directory should be deleted after use (`TRUE`, default) or left alone (`FALSE`).
 #' @inheritParams with_collate

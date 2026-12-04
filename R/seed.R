@@ -4,7 +4,7 @@
 #'
 #' @template with
 #' @param seed `[integer(1)]`\cr The random seed to use to evaluate the code.
-#' @param .local_envir `[environment]`\cr The environment to use for scoping.
+#' @inheritParams with_collate
 #' @param .rng_kind,.rng_normal_kind,.rng_sample_kind
 #'   `[character(1)]`\cr Kind of RNG to use. Passed as the `kind`,
 #'   `normal.kind`, and `sample.kind` arguments of [RNGkind()].

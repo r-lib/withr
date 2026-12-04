@@ -35,7 +35,9 @@ local_preserve_seed(.local_envir = parent.frame())
 \item{.rng_kind, .rng_normal_kind, .rng_sample_kind}{\verb{[character(1)]}\cr Kind of RNG to use. Passed as the \code{kind},
 \code{normal.kind}, and \code{sample.kind} arguments of \code{\link[=RNGkind]{RNGkind()}}.}
 
-\item{.local_envir}{\verb{[environment]}\cr The environment to use for scoping.}
+\item{.local_envir}{\verb{[environment]}\cr The frame to which cleanup is attached.
+Defaults to the calling frame (\code{\link[=parent.frame]{parent.frame()}}). See \code{\link[=defer]{defer()}} for how
+cleanup runs at the top level.}
 }
 \value{
 \code{[any]}\cr The results of the evaluation of the \code{code}

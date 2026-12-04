@@ -1,5 +1,7 @@
 # withr (development version)
 
+* The `local_*()` and `defer()` help pages explain how the calling frame controls when cleanup runs (#281).
+
 # withr 3.0.3
 
 * Fixes for CRAN checks.

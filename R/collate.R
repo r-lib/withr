@@ -5,7 +5,9 @@
 #'
 #' @template with
 #' @param new `[character(1)]`\cr New collation order
-#' @param .local_envir `[environment]`\cr The environment to use for scoping.
+#' @param .local_envir `[environment]`\cr The frame to which cleanup is attached.
+#'   Defaults to the calling frame ([parent.frame()]). See [defer()] for how
+#'   cleanup runs at the top level.
 #'
 #' @section Examples:
 #'

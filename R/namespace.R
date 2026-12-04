@@ -7,7 +7,7 @@
 #' available on the search path.
 #' @param package \code{[character(1)]}\cr package name to load.
 #' @param env \code{[environment()]}\cr Environment to attach.
-#' @param .local_envir `[environment]`\cr The environment to use for scoping.
+#' @inheritParams with_collate
 #' @inheritParams defer
 #' @inheritParams base::library
 #' @template with

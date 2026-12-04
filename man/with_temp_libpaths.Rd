@@ -15,7 +15,9 @@ local_temp_libpaths(action = "prefix", .local_envir = parent.frame())
 \item{action}{\verb{[character(1)]}\cr should new values \code{"replace"}, \code{"prefix"} or
 \code{"suffix"} existing paths.}
 
-\item{.local_envir}{\verb{[environment]}\cr The environment to use for scoping.}
+\item{.local_envir}{\verb{[environment]}\cr The frame to which cleanup is attached.
+Defaults to the calling frame (\code{\link[=parent.frame]{parent.frame()}}). See \code{\link[=defer]{defer()}} for how
+cleanup runs at the top level.}
 }
 \value{
 \code{[any]}\cr The results of the evaluation of the \code{code}
