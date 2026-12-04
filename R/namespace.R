@@ -1,10 +1,11 @@
 #' Execute code with a modified search path
 #'
 #' `with_package()` attaches a package to the search path, executes the code, then
-#' removes the package from the search path. The package namespace is _not_
-#' unloaded however. `with_namespace()` does the same thing, but attaches the
-#' package namespace to the search path, so all objects (even unexported ones) are also
-#' available on the search path.
+#' removes the package and any dependencies attached by the call from the search
+#' path. Package namespaces stay loaded.
+#'
+#' `with_namespace()` temporarily attaches the package namespace to the search
+#' path. This makes exported and unexported objects available to `code`.
 #' @param package \code{[character(1)]}\cr package name to load.
 #' @param env \code{[environment()]}\cr Environment to attach.
 #' @param .local_envir `[environment]`\cr The environment to use for scoping.
@@ -29,22 +30,30 @@ with_package <- function(
   quietly = TRUE,
   verbose = getOption("verbose")
 ) {
-  # Only try to attach (and detach) the package if it is not already attached.
-  if (!(package %in% .packages())) {
-    suppressPackageStartupMessages(
-      (get("library"))(
-        package,
-        pos = pos,
-        lib.loc = lib.loc,
-        character.only = character.only,
-        logical.return = logical.return,
-        warn.conflicts = warn.conflicts,
-        quietly = quietly,
-        verbose = verbose
-      )
-    )
+  before <- .packages()
+  if (!(package %in% before)) {
+    attached <- character()
+    on.exit({
+      for (name in intersect(attached, .packages())) {
+        detach(paste0("package:", name), character.only = TRUE)
+      }
+    })
 
-    on.exit(detach(paste0("package:", package), character.only = TRUE))
+    tryCatch(
+      suppressPackageStartupMessages(
+        (get("library"))(
+          package,
+          pos = pos,
+          lib.loc = lib.loc,
+          character.only = character.only,
+          logical.return = logical.return,
+          warn.conflicts = warn.conflicts,
+          quietly = quietly,
+          verbose = verbose
+        )
+      ),
+      finally = attached <- setdiff(.packages(), before)
+    )
   }
 
   force(code)

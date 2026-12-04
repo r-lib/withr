@@ -1,5 +1,8 @@
 # withr (development version)
 
+* `with_package()` now detaches dependencies attached for the duration of
+  the call (#261).
+
 # withr 3.0.3
 
 * Fixes for CRAN checks.
