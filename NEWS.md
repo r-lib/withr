@@ -1,5 +1,8 @@
 # withr (development version)
 
+* Clarified that `local_connection()` takes one connection per call. Passing
+  a list raises a `close()` error during cleanup (#271).
+
 # withr 3.0.3
 
 * Fixes for CRAN checks.

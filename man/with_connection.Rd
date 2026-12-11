@@ -10,9 +10,9 @@ with_connection(con, code)
 local_connection(con, .local_envir = parent.frame())
 }
 \arguments{
-\item{con}{For \code{with_connection()} a named list with the connection(s) to
-create. For \code{local_connection()} the code to create a single connection,
-which is then returned.}
+\item{con}{For \code{with_connection()}, a named list of connections to create.
+For \code{local_connection()}, an expression that produces one connection.
+\code{local_connection()} returns that connection.}
 
 \item{code}{\code{[any]}\cr Code to execute in the temporary environment}
 
@@ -24,6 +24,10 @@ argument.
 }
 \description{
 R file connections which are automatically closed.
+}
+\details{
+Call \code{local_connection()} once for each connection in a scope. A list
+causes an error when \code{\link[=close]{close()}} runs during cleanup.
 }
 \examples{
 with_connection(list(con = file("foo", "w")), {
