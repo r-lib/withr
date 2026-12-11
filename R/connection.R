@@ -3,10 +3,13 @@
 #' R file connections which are automatically closed.
 #'
 #' @template with
-#' @param con For `with_connection()` a named list with the connection(s) to
-#' create. For `local_connection()` the code to create a single connection,
-#' which is then returned.
+#' @param con For `with_connection()`, a named list of connections to create.
+#'   For `local_connection()`, an expression that produces one connection.
+#'   `local_connection()` returns that connection.
 #' @param .local_envir `[environment]`\cr The environment to use for scoping.
+#' @details
+#' Call `local_connection()` once for each connection in a scope. A list
+#' causes an error when [close()] runs during cleanup.
 #' @examples
 #' with_connection(list(con = file("foo", "w")), {
 #'   writeLines(c("foo", "bar"), con)
