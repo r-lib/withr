@@ -26,7 +26,10 @@ argument.
 Temporarily change locale settings.
 }
 \details{
-Setting the \code{LC_ALL} category is currently not implemented.
+Setting the \code{LC_ALL} category sets \code{LC_COLLATE}, \code{LC_CTYPE}, \code{LC_MONETARY}
+and \code{LC_TIME}, as \code{\link[=Sys.setlocale]{Sys.setlocale()}} does. If a specific category is also
+given, it takes precedence over \code{LC_ALL} regardless of the order. All
+categories are restored on exit.
 }
 \examples{
 

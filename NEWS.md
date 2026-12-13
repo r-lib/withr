@@ -1,5 +1,9 @@
 # withr (development version)
 
+* `with_locale()` and `local_locale()` now accept the `LC_ALL` category. It
+  sets `LC_COLLATE`, `LC_CTYPE`, `LC_MONETARY` and `LC_TIME`, and specific
+  categories take precedence over it (@M-Colley, #119).
+
 # withr 3.0.3
 
 * Fixes for CRAN checks.
