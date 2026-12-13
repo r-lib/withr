@@ -2,7 +2,10 @@
 #'
 #' Temporarily change locale settings.
 #'
-#' Setting the `LC_ALL` category is currently not implemented.
+#' Setting the `LC_ALL` category sets `LC_COLLATE`, `LC_CTYPE`, `LC_MONETARY`
+#' and `LC_TIME`, as [Sys.setlocale()] does. If a specific category is also
+#' given, it takes precedence over `LC_ALL` regardless of the order. All
+#' categories are restored on exit.
 #'
 #' @template with
 #' @param new,.new `[named character]`\cr New locale settings
@@ -75,7 +78,13 @@ as_locale_cats <- function(cats) {
   stopifnot(is.named(cats))
 
   if ("LC_ALL" %in% names(cats)) {
-    stop("Setting LC_ALL category not implemented.", call. = FALSE)
+    # `Sys.setlocale("LC_ALL", )` sets these categories only
+    all_cats <- c("LC_COLLATE", "LC_CTYPE", "LC_MONETARY", "LC_TIME")
+    all_new <- rep(cats[["LC_ALL"]], length(all_cats))
+    names(all_new) <- all_cats
+    cats <- cats[names(cats) != "LC_ALL"]
+    # Specific categories take precedence over `LC_ALL`
+    cats <- c(all_new[!all_cats %in% names(cats)], cats)
   }
 
   cats

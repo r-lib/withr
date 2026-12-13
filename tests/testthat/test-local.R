@@ -97,12 +97,6 @@ test_that("local_locale works and resets locales", {
   expect_equal(current, Sys.getlocale("LC_CTYPE"))
 })
 
-test_that("local_locale fails with LC_ALL", {
-  local({
-    expect_error(local_locale(c(LC_ALL = "C")), "LC_ALL")
-  })
-})
-
 test_that("local_collate works and resets collate", {
   current <- Sys.getlocale("LC_COLLATE")
   new <- "C"
