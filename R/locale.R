@@ -80,10 +80,8 @@ as_locale_cats <- function(cats) {
   if ("LC_ALL" %in% names(cats)) {
     # `Sys.setlocale("LC_ALL", )` sets these categories only
     all_cats <- c("LC_COLLATE", "LC_CTYPE", "LC_MONETARY", "LC_TIME")
-    all_new <- stats::setNames(
-      rep(cats[["LC_ALL"]], length(all_cats)),
-      all_cats
-    )
+    all_new <- rep(cats[["LC_ALL"]], length(all_cats))
+    names(all_new) <- all_cats
     cats <- cats[names(cats) != "LC_ALL"]
     # Specific categories take precedence over `LC_ALL`
     cats <- c(all_new[!all_cats %in% names(cats)], cats)
