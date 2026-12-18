@@ -21,8 +21,6 @@ with_file <- function(file, code) {
   file_nms[unnamed] <- as.character(file[unnamed])
   on.exit(unlink(file_nms, recursive = TRUE))
   force(code)
-
-  invisible(file)
 }
 
 #' @rdname with_file
