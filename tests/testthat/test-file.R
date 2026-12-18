@@ -1,4 +1,17 @@
 describe("with_file", {
+  it("returns the result of code with its visibility", {
+    path <- tempfile()
+    result <- withVisible(with_file(path, {
+      writeLines("hello", path)
+      readLines(path)
+    }))
+    expect_identical(result, list(value = "hello", visible = TRUE))
+    expect_false(file.exists(path))
+
+    result <- withVisible(with_file(path, invisible(42L)))
+    expect_identical(result, list(value = 42L, visible = FALSE))
+  })
+
   it("can use unnamed arguments", {
     with_file("file1", {
       writeLines("foo", "file1")
